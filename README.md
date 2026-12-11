@@ -7,8 +7,8 @@ Official GitHub Pages site for **[lilfreshcreations.com](https://lilfreshcreatio
 - `index.html` — Main Products Hub landing page (responsive light/dark theme, filterable product catalog, pricing overview, contact)
 - `privacy.html` — Privacy Policy
 - `terms.html` — Terms of Use & Disclaimers
-- `favicon.svg` — Site monogram icon
-- `og-image.png` — Social preview image (`1200×630`)
+- `assets/favicon.svg` — Site monogram icon
+- `assets/og-image.png` — Social preview image (`1200×630`)
 - `CNAME` — Custom domain configuration (`lilfreshcreations.com`)
 
 ## Architecture & Security
@@ -21,3 +21,4 @@ Official GitHub Pages site for **[lilfreshcreations.com](https://lilfreshcreatio
 
 - **Bailey Esoteric Astrology:** https://lilfreshcreations.com/Bailey-esoteric-astrology-reading/
 - **5S Folder Organizer:** https://github.com/andrewgriffinjr-oss/5s-folder-organizer
+- **Ancestral Atlas:** https://github.com/andrewgriffinjr-oss/ancestral-atlas
