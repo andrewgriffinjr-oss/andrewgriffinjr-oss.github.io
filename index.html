@@ -4,105 +4,245 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Products Hub — Lil Fresh Creations</title>
+<meta name="description" content="Independent apps and practical kits by Lil Fresh Creations LLC — free local-first tools for astrology &amp; numerology, 5S digital folder organizing, and upcoming apps for meditation, goal coaching, and family history.">
+<link rel="canonical" href="https://lilfreshcreations.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#241c4d">
+
+<!-- Open Graph / Social Share -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lil Fresh Creations">
+<meta property="og:title" content="Lil Fresh Creations — Tools for Inner Life &amp; Outer Order">
+<meta property="og:description" content="Free local-first apps and practical toolkits by Andrew Griffin Jr. — Bailey Esoteric Astrology, 5S Folder Organizer, and upcoming tools in development.">
+<meta property="og:url" content="https://lilfreshcreations.com/">
+<meta property="og:image" content="https://lilfreshcreations.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lil Fresh Creations — Tools for Inner Life &amp; Outer Order">
+<meta name="twitter:description" content="Free local-first apps and toolkits — Bailey Esoteric Astrology, 5S Folder Organizer, and more.">
+<meta name="twitter:image" content="https://lilfreshcreations.com/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Lil Fresh Creations LLC",
+  "url": "https://lilfreshcreations.com/",
+  "founder": {
+    "@type": "Person",
+    "name": "Andrew Griffin Jr."
+  },
+  "email": "andrewgriffin@lilfreshcreations.com"
+}
+</script>
+
+<script>
+(function(){
+  try {
+    var saved = localStorage.getItem("lfc-theme");
+    if (saved === "dark" || saved === "light") {
+      document.documentElement.setAttribute("data-theme", saved);
+    }
+  } catch (e) {}
+})();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,600&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f5f7; --surface:#ffffff; --surface2:#eceef2; --ink:#171a21; --muted:#5b6270;
-  --line:#d9dde5; --indigo:#2b2350; --indigo2:#4a3f8f; --gold:#c99a3c; --teal:#0e6b62; --teal-bg:#e2f0ed;
-  --amber:#9a5b12; --amber-bg:#f7ead2; --violet-bg:#e9e6f7; --radius:18px;
+  --bg:#f4f5f7; --surface:#ffffff; --surface2:#eceef2; --nav-bg:rgba(244,245,247,.88);
+  --ink:#171a21; --muted:#565d6b; --line:#d9dde5;
+  --indigo:#2b2350; --indigo2:#4a3f8f; --indigo-ink:#4a3f8f;
+  --gold:#c99a3c; --teal:#0e6b62; --teal-bg:#e2f0ed;
+  --amber:#9a5b12; --amber-bg:#f7ead2; --violet-bg:#e9e6f7;
+  --shadow:0 8px 24px rgba(23,26,33,.06); --radius:18px;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#101218;--surface:#191c24;--surface2:#222633;--ink:#eef0f5;--muted:#a7adbb;--line:#2e3342;
-  --teal:#4fc4b5;--teal-bg:#17322e;--amber:#e0aa5e;--amber-bg:#332612;--violet-bg:#262145;--gold:#d9ae5c}
+  :root:not([data-theme="light"]){
+    --bg:#101218; --surface:#191c24; --surface2:#222633; --nav-bg:rgba(16,18,24,.88);
+    --ink:#eef0f5; --muted:#a7adbb; --line:#2e3342;
+    --indigo2:#b3a8ec; --indigo-ink:#b8aef0;
+    --teal:#4fc4b5; --teal-bg:#17322e;
+    --amber:#e0aa5e; --amber-bg:#332612;
+    --violet-bg:#262145; --gold:#d9ae5c;
+    --shadow:0 10px 28px rgba(0,0,0,.32);
+  }
 }
+:root[data-theme="dark"]{
+  --bg:#101218; --surface:#191c24; --surface2:#222633; --nav-bg:rgba(16,18,24,.88);
+  --ink:#eef0f5; --muted:#a7adbb; --line:#2e3342;
+  --indigo2:#b3a8ec; --indigo-ink:#b8aef0;
+  --teal:#4fc4b5; --teal-bg:#17322e;
+  --amber:#e0aa5e; --amber-bg:#332612;
+  --violet-bg:#262145; --gold:#d9ae5c;
+  --shadow:0 10px 28px rgba(0,0,0,.32);
+}
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Archivo",system-ui,-apple-system,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),16px);
+}
 a{color:inherit}
+a:focus-visible,button:focus-visible{
+  outline:2.5px solid var(--indigo2);outline-offset:3px;border-radius:8px;
+}
+.skip-link{
+  position:absolute;left:-999px;top:12px;background:var(--ink);color:var(--bg);
+  padding:10px 16px;border-radius:999px;font-weight:700;z-index:1000;text-decoration:none;
+}
+.skip-link:focus{left:16px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.08;margin:0;font-weight:600}
 p{margin:0}
 
+/* Sticky Top Navigation */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--nav-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:.98rem;
+  letter-spacing:-.01em;white-space:nowrap;
+}
+.brand svg{width:30px;height:30px;flex:none}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-links a{
+  text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:600;
+  padding:8px 12px;border-radius:999px;transition:color .15s,background .15s;
+}
+.nav-links a:hover{color:var(--ink);background:var(--surface2)}
+.theme-btn{
+  display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 12px;
+  border-radius:999px;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;
+  transition:border-color .15s,background .15s;
+}
+.theme-btn:hover{border-color:var(--ink)}
+@media(max-width:640px){
+  .nav-links a.hide-sm{display:none}
+  .nav-links{gap:4px}
+  .nav-links a{padding:7px 9px;font-size:.86rem}
+}
+
 /* Hero */
-.hero{padding-top:52px;padding-bottom:34px}
+.hero{padding-top:46px;padding-bottom:34px}
 .eyebrow{font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.hero h1{font-size:clamp(2.5rem,6vw,4.3rem);max-width:14ch;margin:14px 0 16px}
+.hero h1{font-size:clamp(2.5rem,6vw,4.35rem);max-width:14ch;margin:14px 0 16px}
 .hero h1 em{font-style:italic;color:var(--indigo2)}
-@media (prefers-color-scheme:dark){.hero h1 em{color:#b3a8ec}}
-.hero .lede{font-size:1.13rem;color:var(--muted);max-width:62ch}
+.hero .lede{font-size:1.12rem;color:var(--muted);max-width:62ch}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:999px;
-  font-weight:700;font-size:.98rem;text-decoration:none;border:1.5px solid var(--ink);transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-1px)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+  padding:12px 20px;border-radius:999px;font-weight:700;font-size:.96rem;text-decoration:none;
+  border:1.5px solid var(--ink);transition:transform .15s,background .15s,box-shadow .15s;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
 .btn-solid{background:var(--ink);color:var(--bg)}
 .btn-ghost{background:transparent;color:var(--ink)}
-.hero-stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:30px;padding-top:20px;
+  border-top:1px solid var(--line);color:var(--muted);font-size:.95rem;
+}
 .hero-stats strong{color:var(--ink)}
 
 /* Section heads */
-section{padding-top:34px;padding-bottom:34px}
-.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px}
+section{padding-top:38px;padding-bottom:34px;scroll-margin-top:76px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px}
 .sec-head h2{font-size:clamp(1.8rem,4vw,2.5rem)}
-.sec-head p{color:var(--muted);max-width:52ch}
+.sec-head p{color:var(--muted);max-width:54ch}
 
 /* Featured */
 .featured{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:760px){.featured{grid-template-columns:1fr}}
-.feat{border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;overflow:hidden;position:relative}
+.feat{
+  border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;
+  overflow:hidden;position:relative;box-shadow:var(--shadow);
+}
 .feat-bailey{background:linear-gradient(150deg,#241c4d,#171233 70%);color:#f2eefc}
 .feat-5s{background:var(--surface);border:1.5px solid var(--line)}
-.feat .art{height:150px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.feat .art{height:150px;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:8px}
 .feat-bailey .art{background:radial-gradient(circle at 50% 45%,rgba(201,154,60,.22),transparent 62%),rgba(255,255,255,.04)}
-.feat-5s .art{background:var(--teal-bg)}
+.feat-5s .art{background:var(--teal-bg);color:var(--teal)}
 .feat h3{font-size:1.85rem}
-.feat .desc{opacity:.88}
+.feat .desc{opacity:.9}
 .feat-bailey .desc{color:#d8d2f2}
+.feat-5s .desc{color:var(--muted)}
 .feat ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:.96rem}
 .feat li{display:flex;gap:9px}
 .feat li::before{content:"—";opacity:.55;flex:none}
-.badge{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:.78rem;font-weight:800;
-  letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+  font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:6px 12px;border-radius:999px;
+}
 .badge-free{background:var(--gold);color:#241a05}
 .badge-free-teal{background:var(--teal);color:#fff}
-@media (prefers-color-scheme:dark){.badge-free-teal{color:#0b201d}}
-.feat .foot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-top:8px}
-.feat .price-note{font-size:.9rem;opacity:.85}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge-free-teal{color:#0b201d}}
+:root[data-theme="dark"] .badge-free-teal{color:#0b201d}
+.feat .foot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-top:10px}
+.feat .price-note{font-size:.89rem;opacity:.85}
 .btn-light{background:#f2eefc;color:#241c4d;border-color:#f2eefc}
 .btn-teal{background:var(--teal);color:#fff;border-color:var(--teal)}
-@media (prefers-color-scheme:dark){.btn-teal{color:#0b201d}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn-teal{color:#0b201d}}
+:root[data-theme="dark"] .btn-teal{color:#0b201d}
 
 /* Filters + grid */
 .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}
-.filters button{min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);
-  background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:.95rem;cursor:pointer}
+.filters button{
+  min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:.94rem;
+  cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:border-color .15s,background .15s;
+}
+.filters button:hover{border-color:var(--ink)}
+.filters button .count{
+  font-size:.8rem;opacity:.75;background:var(--surface2);padding:1px 7px;border-radius:999px;
+}
 .filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button[aria-pressed="true"] .count{background:rgba(128,128,128,.28);color:inherit;opacity:1}
+
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:920px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
-  display:flex;flex-direction:column;gap:11px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  display:flex;flex-direction:column;gap:11px;transition:transform .16s,box-shadow .16s,border-color .16s;
+}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--muted)}
 .card[hidden]{display:none}
 .card .icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center}
-.card h3{font-size:1.4rem}
-.card .desc{color:var(--muted);font-size:.97rem}
-.status{align-self:flex-start;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
-  padding:5px 11px;border-radius:999px}
+.icon-violet{background:var(--violet-bg);color:var(--indigo-ink)}
+.icon-teal{background:var(--teal-bg);color:var(--teal)}
+.icon-amber{background:var(--amber-bg);color:var(--amber)}
+.card h3{font-size:1.38rem}
+.card .desc{color:var(--muted);font-size:.96rem}
+.status{
+  align-self:flex-start;font-size:.74rem;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;padding:5px 11px;border-radius:999px;
+}
 .status-live{background:var(--teal-bg);color:var(--teal)}
 .status-dev{background:var(--amber-bg);color:var(--amber)}
 .status-soon{background:var(--surface2);color:var(--muted)}
-.card .split{font-size:.92rem;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:5px}
+.card .split{font-size:.91rem;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:5px}
 .card .split b{font-weight:700}
 .card .split span{color:var(--muted)}
 .card .cta{margin-top:auto;padding-top:6px}
 .card .cta a{font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:7px;min-height:40px}
 .card .cta a:hover{text-decoration:underline}
-.card .cta .pending{color:var(--muted);font-size:.93rem;display:inline-flex;align-items:center;min-height:40px}
+.card .cta a.notify{color:var(--muted);font-weight:600;font-size:.93rem}
+.card .cta a.notify:hover{color:var(--ink)}
 .empty{display:none;color:var(--muted);padding:24px 0}
 .empty.show{display:block}
 
@@ -110,49 +250,94 @@ section{padding-top:34px;padding-bottom:34px}
 .pricing{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .price-row{display:grid;grid-template-columns:1.15fr 1.6fr 1.6fr;gap:18px;padding:20px 24px;border-top:1px solid var(--line)}
 .price-row:first-child{border-top:none}
-.price-row.head{background:var(--surface2);font-size:.8rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:14px 24px}
-.price-row h3{font-size:1.18rem;font-family:"Archivo",sans-serif;font-weight:700}
-.price-row .sub{color:var(--muted);font-size:.88rem;margin-top:2px}
-.price-row .cell{font-size:.95rem;color:var(--muted)}
-.price-row .cell b{color:var(--ink);display:block;font-size:1.02rem;margin-bottom:2px}
+.price-row.head{
+  background:var(--surface2);font-size:.8rem;font-weight:800;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--muted);padding:14px 24px;
+}
+.price-row h3{font-size:1.16rem;font-family:"Archivo",sans-serif;font-weight:700}
+.price-row .sub{color:var(--muted);font-size:.86rem;margin-top:2px}
+.price-row .cell{font-size:.94rem;color:var(--muted)}
+.price-row .cell b{color:var(--ink);display:block;font-size:1.01rem;margin-bottom:2px}
 @media(max-width:700px){
   .price-row{grid-template-columns:1fr;gap:8px}
   .price-row.head{display:none}
-  .price-row .cell::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:800;
-    letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .price-row .cell::before{
+    content:attr(data-label);display:block;font-size:.72rem;font-weight:800;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:2px;
+  }
 }
+.pricing-note{margin-top:12px;color:var(--muted);font-size:.88rem}
 .principle{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 @media(max-width:700px){.principle{grid-template-columns:1fr}}
 .principle div{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
 .principle h3{font-size:1.25rem;margin-bottom:6px}
-.principle p{color:var(--muted);font-size:.96rem}
+.principle p{color:var(--muted);font-size:.95rem}
 
-footer{border-top:1px solid var(--line);margin-top:26px;padding:30px 0 44px;color:var(--muted);font-size:.94rem}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-footer a{font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+/* Contact / Early Access */
+.contact-box{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:28px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;
+}
+.contact-box h2{font-size:clamp(1.6rem,3.5vw,2.1rem);margin-bottom:8px}
+.contact-box p{color:var(--muted);max-width:56ch;font-size:.98rem}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:28px 0 42px;color:var(--muted);font-size:.9rem}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.foot-links a{font-weight:600;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.foot-links a:hover{text-decoration:underline;color:var(--ink)}
+.foot-note{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:.83rem;line-height:1.5}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
-<header class="hero wrap">
+<nav class="topbar" aria-label="Primary navigation">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#241c4d"/>
+        <circle cx="32" cy="32" r="24" stroke="#c99a3c" stroke-width="2" opacity="0.65"/>
+        <path d="M20 20v24h12" stroke="#f2eefc" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M35 20h11M35 20v24M35 31h9" stroke="#d9ae5c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Lil Fresh Creations</span>
+    </a>
+    <div class="nav-links">
+      <a href="#featured">Free Apps</a>
+      <a href="#workshop">Products</a>
+      <a href="#pricing" class="hide-sm">Pricing</a>
+      <a href="#contact">Contact</a>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch color theme">
+        <span id="themeIcon" aria-hidden="true">◐</span>
+        <span id="themeLabel">Theme</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
   <p class="eyebrow">Lil Fresh Creations</p>
   <h1>Tools for inner life <em>&amp; outer order.</em></h1>
-  <p class="lede">One home for every app and kit built here — astrology and affirmation for the inner work, folder organizing and goal coaching for the outer. Two of them are free to use right now, no sign-up.</p>
+  <p class="lede">One home for every app and toolkit crafted here — reflective astrology &amp; numerology for inner clarity, and practical organizing &amp; planning tools for everyday order. Two apps are free to use right now, with no sign-up required.</p>
   <div class="hero-actions">
-    <a class="btn btn-solid" href="https://andrewgriffinjr-oss.github.io/Bailey-esoteric-astrology-reading/" target="_blank" rel="noopener">Try Bailey Astrology — free</a>
-    <a class="btn btn-ghost" href="https://github.com/andrewgriffinjr-oss/5s-folder-organizer" target="_blank" rel="noopener">Get 5S Folder Organizer — free</a>
+    <a class="btn btn-solid" href="https://lilfreshcreations.com/Bailey-esoteric-astrology-reading/" target="_blank" rel="noopener noreferrer">Try Bailey Astrology — free</a>
+    <a class="btn btn-ghost" href="https://github.com/andrewgriffinjr-oss/5s-folder-organizer" target="_blank" rel="noopener noreferrer">Get 5S Folder Organizer — free</a>
   </div>
   <div class="hero-stats">
     <span><strong>2</strong> free apps, live now</span>
-    <span><strong>5</strong> more in development or coming soon</span>
-    <span><strong>$0</strong> to start — paid tiers only where they earn it</span>
+    <span><strong>5</strong> tools in development or coming soon</span>
+    <span><strong>$0</strong> to start — local-first, no account needed</span>
   </div>
 </header>
 
-<section class="wrap" aria-labelledby="featured-h">
+<main id="main-content">
+
+<section class="wrap" id="featured" aria-labelledby="featured-h">
   <div class="sec-head">
     <h2 id="featured-h">Start free</h2>
-    <p>One for the metaphysical, one for the techies. Both run locally and cost nothing to try.</p>
+    <p>Two local-first tools you can use today — one for personal reflection, one for tidying your digital workspace.</p>
   </div>
   <div class="featured">
 
@@ -174,270 +359,314 @@ footer a{font-weight:600;min-height:32px;display:inline-flex;align-items:center}
       </div>
       <span class="badge badge-free">Free · Live now</span>
       <h3>Bailey Esoteric Astrology</h3>
-      <p class="desc">Enter a birth date, time, and city and get a natal chart reading in Alice Bailey's esoteric framework — Sun, Moon, Ascendant, Midheaven, and planetary placements, in plain English.</p>
+      <p class="desc">Enter a birth date, time, and city to explore a natal chart inspired by Alice A. Bailey's esoteric framework — Sun, Moon, Ascendant, Midheaven, and planetary placements in plain English.</p>
       <ul>
-        <li>Natal chart with esoteric interpretation</li>
-        <li>Pythagorean numerology</li>
-        <li>Signs &amp; Rays reference</li>
-        <li>Works on your phone, nothing to install</li>
+        <li>Natal chart &amp; plain-English esoteric interpretation</li>
+        <li>Pythagorean &amp; Chaldean numerology companions</li>
+        <li>Signs, Seven Rays &amp; Labours reference</li>
+        <li>Runs privately in your browser — nothing to install</li>
       </ul>
       <div class="foot">
-        <a class="btn btn-light" href="https://andrewgriffinjr-oss.github.io/Bailey-esoteric-astrology-reading/" target="_blank" rel="noopener">Open the free reading →</a>
-        <span class="price-note">Full Reading Pack: $9 one-time</span>
+        <a class="btn btn-light" href="https://lilfreshcreations.com/Bailey-esoteric-astrology-reading/" target="_blank" rel="noopener noreferrer">Open the free reading →</a>
+        <span class="price-note">Planned PDF &amp; Profile Pack: ~$9</span>
       </div>
     </article>
 
     <article class="feat feat-5s">
       <div class="art" aria-hidden="true">
         <svg width="300" height="140" viewBox="0 0 300 140" fill="none" style="max-width:100%;height:auto">
-          <g stroke="#0e6b62" stroke-width="2">
-            <path d="M18 38a6 6 0 0 1 6-6h34l10 12h52a6 6 0 0 1 6 6v52a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6z" fill="rgba(14,107,98,.08)"/>
+          <g stroke="currentColor" stroke-width="2">
+            <path d="M18 38a6 6 0 0 1 6-6h34l10 12h52a6 6 0 0 1 6 6v52a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6z" fill="currentColor" fill-opacity="0.1"/>
             <path d="M18 58h108"/>
           </g>
-          <g fill="#0e6b62">
-            <rect x="32" y="72" width="52" height="7" rx="3.5" opacity=".85"/>
-            <rect x="32" y="88" width="36" height="7" rx="3.5" opacity=".5"/>
+          <g fill="currentColor">
+            <rect x="32" y="72" width="52" height="7" rx="3.5" opacity=".88"/>
+            <rect x="32" y="88" width="36" height="7" rx="3.5" opacity=".52"/>
           </g>
-          <g font-family="Archivo,sans-serif" font-size="13" font-weight="700" fill="#0e6b62">
+          <g font-family="Archivo,sans-serif" font-size="13" font-weight="700" fill="currentColor">
             <text x="162" y="32">Sort</text><text x="162" y="54">Set in order</text>
             <text x="162" y="76">Shine</text><text x="162" y="98">Standardize</text><text x="162" y="120">Sustain</text>
           </g>
-          <g stroke="#0e6b62" stroke-width="2" fill="none">
+          <g stroke="currentColor" stroke-width="2" fill="none">
             <path d="M142 28l4 4 7-8"/><path d="M142 50l4 4 7-8"/><path d="M142 72l4 4 7-8"/><path d="M142 94l4 4 7-8"/>
           </g>
-          <circle cx="148" cy="116" r="6" stroke="#0e6b62" stroke-width="2" fill="none"/>
+          <circle cx="148" cy="116" r="6" stroke="currentColor" stroke-width="2" fill="none"/>
         </svg>
       </div>
-      <span class="badge badge-free-teal">Free · Open source</span>
+      <span class="badge badge-free-teal">Free · MIT Open Source</span>
       <h3>5S Folder Organizer</h3>
-      <p class="desc">A portable file &amp; folder organizer built on the 5S/6S method — audit the mess, preview every move before it happens, and undo anything. Python CLI plus a local web dashboard.</p>
+      <p class="desc">A portable file &amp; folder organizer built on the Lean 5S/6S method — audit the clutter, preview every move before it happens, and undo with one click. Python CLI plus a local web dashboard.</p>
       <ul>
-        <li>Full CLI + dashboard, all 6S safety checks</li>
-        <li>Dry-run preview and one-step undo</li>
-        <li>Audit score and written SOP for your folders</li>
-        <li>Runs on your machine — your files stay yours</li>
+        <li>Full CLI + local web dashboard, all 6S safety guards</li>
+        <li>Dry-run preview and one-click undo log</li>
+        <li>0–100 audit score and written folder SOP</li>
+        <li>100% local on your machine — zero cloud uploads</li>
       </ul>
       <div class="foot">
-        <a class="btn btn-teal" href="https://github.com/andrewgriffinjr-oss/5s-folder-organizer" target="_blank" rel="noopener">Get it on GitHub →</a>
-        <span class="price-note">Pro: $19 personal · $49 team</span>
+        <a class="btn btn-teal" href="https://github.com/andrewgriffinjr-oss/5s-folder-organizer" target="_blank" rel="noopener noreferrer">Get it on GitHub →</a>
+        <span class="price-note">Planned Pro Add-Ons: ~$19 / $49</span>
       </div>
     </article>
 
   </div>
 </section>
 
-<section class="wrap" aria-labelledby="all-h">
+<section class="wrap" id="workshop" aria-labelledby="all-h">
   <div class="sec-head">
     <h2 id="all-h">Everything in the workshop</h2>
-    <p>Live, in development, and on the bench. Filter by where each one stands.</p>
+    <p>Live tools, projects in active development, and upcoming releases. Filter by status below.</p>
   </div>
 
-  <div class="filters" role="group" aria-label="Filter products">
-    <button type="button" data-filter="all" aria-pressed="true">All products</button>
-    <button type="button" data-filter="live" aria-pressed="false">Free &amp; live</button>
-    <button type="button" data-filter="dev" aria-pressed="false">In development</button>
-    <button type="button" data-filter="soon" aria-pressed="false">Coming soon</button>
+  <div class="filters" role="group" aria-label="Filter products by status">
+    <button type="button" data-filter="all" aria-pressed="true">All products <span class="count">7</span></button>
+    <button type="button" data-filter="live" aria-pressed="false">Free &amp; live <span class="count">2</span></button>
+    <button type="button" data-filter="dev" aria-pressed="false">In development <span class="count">3</span></button>
+    <button type="button" data-filter="soon" aria-pressed="false">Coming soon <span class="count">2</span></button>
   </div>
 
   <div class="grid" id="grid">
 
     <article class="card" data-status="live">
-      <div class="icon" style="background:var(--violet-bg)" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#4a3f8f" stroke-width="1.8">
-          <circle cx="14" cy="14" r="10"/><circle cx="14" cy="14" r="2" fill="#c99a3c" stroke="none"/>
+      <div class="icon icon-violet" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="14" cy="14" r="10"/><circle cx="14" cy="14" r="2.2" fill="#c99a3c" stroke="none"/>
           <path d="M14 4v20M4 14h20M7 7l14 14M21 7L7 21"/>
         </svg>
       </div>
       <span class="status status-live">Free · Live</span>
-      <h3>Astrology Reading</h3>
-      <p class="desc">Bailey Esoteric Astrology — natal chart, numerology, and an esoteric reading from your birth date, time, and city.</p>
+      <h3>Bailey Esoteric Astrology</h3>
+      <p class="desc">Natal chart, plain-English esoteric interpretation, and Pythagorean &amp; Chaldean numerology from your birth date, time, and city.</p>
       <div class="split">
-        <p><b>Free:</b> <span>natal chart, Pythagorean numerology, Signs &amp; Rays</span></p>
-        <p><b>$9 pack:</b> <span>full Esoteric Reading, Chaldean numerology, saved profiles, printable PDF</span></p>
+        <p><b>Free now:</b> <span>natal chart, esoteric reading, Pythagorean &amp; Chaldean numerology, Signs &amp; Rays</span></p>
+        <p><b>Planned (~$9):</b> <span>saved multi-person profiles, synastry comparisons, styled printable PDF book</span></p>
       </div>
-      <div class="cta"><a href="https://andrewgriffinjr-oss.github.io/Bailey-esoteric-astrology-reading/" target="_blank" rel="noopener">Try it free →</a></div>
+      <div class="cta"><a href="https://lilfreshcreations.com/Bailey-esoteric-astrology-reading/" target="_blank" rel="noopener noreferrer">Try it free →</a></div>
     </article>
 
     <article class="card" data-status="live">
-      <div class="icon" style="background:var(--teal-bg)" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#0e6b62" stroke-width="1.8">
+      <div class="icon icon-teal" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M3 8a2 2 0 0 1 2-2h6l3 4h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
           <path d="M3 14h22"/>
         </svg>
       </div>
       <span class="status status-live">Free · Live</span>
-      <h3>Folder Organizing App</h3>
-      <p class="desc">The 5S Folder Organizer — audit, sort, and sustain tidy folders with dry-run previews, safety checks, and undo.</p>
+      <h3>5S Folder Organizer</h3>
+      <p class="desc">Audit, sort, and sustain tidy folders with dry-run previews, 6S system-file safety guards, and reversible one-click undo.</p>
       <div class="split">
-        <p><b>Free:</b> <span>full CLI + dashboard, 6S checks, dry-run, undo, SOP &amp; audit score</span></p>
-        <p><b>Pro $19/$49:</b> <span>scheduled audits, team templates, commercial use, priority support</span></p>
+        <p><b>Free (MIT):</b> <span>full CLI + local web dashboard, 6S checks, dry-run, undo, SOP &amp; audit score</span></p>
+        <p><b>Planned Pro (~$19/$49):</b> <span>optional add-on pack — scheduled audit runner, team rule templates &amp; priority support</span></p>
       </div>
-      <div class="cta"><a href="https://github.com/andrewgriffinjr-oss/5s-folder-organizer" target="_blank" rel="noopener">Get it on GitHub →</a></div>
+      <div class="cta"><a href="https://github.com/andrewgriffinjr-oss/5s-folder-organizer" target="_blank" rel="noopener noreferrer">Get it on GitHub →</a></div>
     </article>
 
     <article class="card" data-status="dev">
-      <div class="icon" style="background:var(--violet-bg)" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#4a3f8f" stroke-width="1.8">
+      <div class="icon icon-violet" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M5 14h3l2.5-6 4 12 3-8 1.5 2H23"/>
         </svg>
       </div>
       <span class="status status-dev">In development</span>
       <h3>UniVoice — Meditation &amp; Affirmations</h3>
-      <p class="desc">A personal affirmation &amp; chant sanctuary. Record affirmations in your own voice, or clone your voice once and generate any affirmation on demand.</p>
+      <p class="desc">A personal affirmation &amp; chant sanctuary. Record affirmations in your own voice, with optional self-voice synthesis planned for Pro.</p>
       <div class="split">
-        <p><b>Free:</b> <span>local recording, core affirmation/chant library, breathing orb, journal, soundscapes</span></p>
-        <p><b>Pro ~$4.99/mo:</b> <span>voice cloning, unlimited custom sessions, MP3/WAV export, cloud backup, premium chant packs</span></p>
+        <p><b>Planned Free:</b> <span>local recording, core affirmation/chant library, breathing orb, journal, soundscapes</span></p>
+        <p><b>Planned Pro (~$4.99/mo):</b> <span>personal voice synthesis (with consent), unlimited sessions, MP3/WAV export, cloud backup</span></p>
       </div>
-      <div class="cta"><span class="pending">Being built — not public yet</span></div>
+      <div class="cta"><a class="notify" href="mailto:andrewgriffin@lilfreshcreations.com?subject=Early%20Access%20%E2%80%94%20UniVoice">Request early access →</a></div>
     </article>
 
     <article class="card" data-status="dev">
-      <div class="icon" style="background:var(--amber-bg)" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#9a5b12" stroke-width="1.8">
+      <div class="icon icon-amber" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M6 4h11v7a3 3 0 1 0 0 6v7H6z"/><path d="M17 4h5v20h-5"/>
         </svg>
       </div>
       <span class="status status-dev">In development</span>
       <h3>Piecewell — Goal Coach</h3>
-      <p class="desc">A goal coach that fits goals together like puzzle pieces: Today's 3 focus steps, a Wellness Wheel across 8 life areas, reminders, and reviews from 30 days to 10 years.</p>
+      <p class="desc">A goal coach that fits priorities together like puzzle pieces: Today's 3 focus steps, a Wellness Wheel across 8 life areas, reminders, and long-horizon reviews.</p>
       <div class="split">
-        <p><b>Free:</b> <span>local single-user app — puzzle board, Wellness Wheel, reminders, kit importer</span></p>
-        <p><b>Pro ~$29:</b> <span>cloud sync, multi-device, accounts, hosted web access</span></p>
+        <p><b>Planned Free:</b> <span>local single-user app — puzzle board, Wellness Wheel, reminders, kit importer</span></p>
+        <p><b>Planned Pro (~$29):</b> <span>cloud sync, multi-device access, and hosted web workspace</span></p>
       </div>
-      <div class="cta"><span class="pending">Being built — not public yet</span></div>
+      <div class="cta"><a class="notify" href="mailto:andrewgriffin@lilfreshcreations.com?subject=Early%20Access%20%E2%80%94%20Piecewell%20Goal%20Coach">Request early access →</a></div>
+    </article>
+
+    <article class="card" data-status="dev">
+      <div class="icon icon-violet" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="5" y="4" width="18" height="20" rx="2"/><path d="M9 10h10M9 15h10M9 20h6"/>
+        </svg>
+      </div>
+      <span class="status status-dev">In development</span>
+      <h3>Piecewell Life-Planning Kit</h3>
+      <p class="desc">A practical starter workbook for busy households juggling work, home, and big milestones — 20 core life-event templates with clear next steps for each area.</p>
+      <div class="split">
+        <p><b>Planned Starter Kit:</b> <span>estimated $24 (intro launch pricing planned for early buyers)</span></p>
+        <p><b>Planned Pro Bundle:</b> <span>Starter Kit + Goal Coach together, estimated $45–$59</span></p>
+      </div>
+      <div class="cta"><a class="notify" href="mailto:andrewgriffin@lilfreshcreations.com?subject=Launch%20Notification%20%E2%80%94%20Piecewell%20Life-Planning%20Kit">Get launch updates →</a></div>
     </article>
 
     <article class="card" data-status="soon">
-      <div class="icon" style="background:var(--teal-bg)" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#0e6b62" stroke-width="1.8">
+      <div class="icon icon-teal" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8">
           <rect x="4" y="6" width="20" height="16" rx="2"/><path d="M4 18l6-5 4 3 4-4 6 6"/><circle cx="10" cy="11" r="1.8"/>
         </svg>
       </div>
       <span class="status status-soon">Coming soon</span>
       <h3>Photo Gallery</h3>
-      <p class="desc">A home for photography work — galleries to browse and share. Details and a first collection are still being put together.</p>
+      <p class="desc">A curated home for original photography — quiet, distraction-free collections to browse and share. First collection coming soon.</p>
       <div class="split">
-        <p><b>Status:</b> <span>on the bench — no public link yet</span></p>
+        <p><b>Status:</b> <span>curating the inaugural collection</span></p>
       </div>
-      <div class="cta"><span class="pending">Coming soon</span></div>
+      <div class="cta"><a class="notify" href="mailto:andrewgriffin@lilfreshcreations.com?subject=Updates%20%E2%80%94%20Photo%20Gallery">Notify me when live →</a></div>
     </article>
 
     <article class="card" data-status="soon">
-      <div class="icon" style="background:var(--amber-bg)" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#9a5b12" stroke-width="1.8">
+      <div class="icon icon-amber" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8">
           <circle cx="14" cy="6" r="3"/><circle cx="7" cy="20" r="3"/><circle cx="21" cy="20" r="3"/>
           <path d="M14 9v4M14 13l-6 4M14 13l6 4"/>
         </svg>
       </div>
       <span class="status status-soon">Coming soon</span>
       <h3>Ancestral Atlas</h3>
-      <p class="desc">Mapping family roots and ancestral lines — a place to trace where you come from. Still taking shape.</p>
+      <p class="desc">Transform family genealogy records and archival photos into an interactive 3D topographic migration map and narrated family history documentary.</p>
       <div class="split">
-        <p><b>Status:</b> <span>on the bench — no public link yet</span></p>
+        <p><b>Status:</b> <span>prototype in progress — public release coming soon</span></p>
       </div>
-      <div class="cta"><span class="pending">Coming soon</span></div>
-    </article>
-
-    <article class="card" data-status="dev">
-      <div class="icon" style="background:var(--violet-bg)" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#4a3f8f" stroke-width="1.8">
-          <rect x="5" y="4" width="18" height="20" rx="2"/><path d="M9 10h10M9 15h10M9 20h6"/>
-        </svg>
-      </div>
-      <span class="status status-dev">In development</span>
-      <h3>Piecewell Life-Planning Kit</h3>
-      <p class="desc">A starter-kit workbook for busy people juggling work, home, and looming projects — 20 core life-event templates, everything in one place with a next step for each area.</p>
-      <div class="split">
-        <p><b>Starter Kit $24:</b> <span>launch intro $19 for the first 10 buyers</span></p>
-        <p><b>Pro Bundle:</b> <span>kit + Goal Coach together, planned at $45–$59</span></p>
-      </div>
-      <div class="cta"><span class="pending">Launch package in preparation</span></div>
+      <div class="cta"><a class="notify" href="mailto:andrewgriffin@lilfreshcreations.com?subject=Early%20Access%20%E2%80%94%20Ancestral%20Atlas">Notify me when live →</a></div>
     </article>
 
   </div>
   <p class="empty" id="empty">Nothing in this group yet.</p>
 </section>
 
-<section class="wrap" aria-labelledby="pricing-h">
+<section class="wrap" id="pricing" aria-labelledby="pricing-h">
   <div class="sec-head">
-    <h2 id="pricing-h">Free vs. paid, at a glance</h2>
-    <p>The core value is free. Paid tiers cover cloud, premium content, and team use — the parts that cost real money to run.</p>
+    <h2 id="pricing-h">Free vs. planned Pro tiers</h2>
+    <p>Core tools are free to try and run locally on your own device. Planned paid add-ons cover cloud hosting, voice compute, and curated packs.</p>
   </div>
 
   <div class="pricing">
-    <div class="price-row head"><span>Product</span><span>Free</span><span>Paid</span></div>
+    <div class="price-row head"><span>Product</span><span>Free</span><span>Planned Pro / Add-On</span></div>
 
     <div class="price-row">
       <div><h3>Bailey Astrology</h3><p class="sub">Live now</p></div>
-      <p class="cell" data-label="Free"><b>$0</b>Natal chart, Pythagorean numerology, Signs &amp; Rays reference</p>
-      <p class="cell" data-label="Paid"><b>$9 one-time</b>Full Reading Pack — full Esoteric Reading, Chaldean numerology, saved profiles, printable PDF</p>
+      <p class="cell" data-label="Free"><b>$0</b>Natal chart, esoteric reading, Pythagorean &amp; Chaldean numerology, Signs &amp; Rays reference</p>
+      <p class="cell" data-label="Planned Pro / Add-On"><b>~$9 one-time (planned)</b>Saved multi-person profiles, synastry comparisons, styled printable PDF report</p>
     </div>
 
     <div class="price-row">
-      <div><h3>5S Folder Organizer</h3><p class="sub">Live now</p></div>
-      <p class="cell" data-label="Free"><b>$0</b>Full CLI + dashboard, 6S safety checks, dry-run, undo, SOP, audit score</p>
-      <p class="cell" data-label="Paid"><b>$19 personal · $49 team</b>Scheduled audits, team templates &amp; shared rules, commercial use, priority support</p>
+      <div><h3>5S Folder Organizer</h3><p class="sub">Live now · MIT License</p></div>
+      <p class="cell" data-label="Free"><b>$0 (Open Source)</b>Full CLI + local dashboard, 6S safety guards, dry-run, undo, SOP &amp; audit score</p>
+      <p class="cell" data-label="Planned Pro / Add-On"><b>~$19 personal · ~$49 team (planned)</b>Optional Pro add-on pack: scheduled audit runner, prebuilt team rule kits &amp; priority support</p>
     </div>
 
     <div class="price-row">
       <div><h3>UniVoice</h3><p class="sub">In development</p></div>
-      <p class="cell" data-label="Free"><b>$0</b>Local recording, core library, breathing orb, journal, soundscapes</p>
-      <p class="cell" data-label="Paid"><b>~$4.99/mo · $39/yr</b>Voice cloning, unlimited custom sessions, audio export, cloud backup, premium chant packs</p>
+      <p class="cell" data-label="Free"><b>$0 (planned)</b>Local recording, core library, breathing orb, journal, ambient soundscapes</p>
+      <p class="cell" data-label="Planned Pro / Add-On"><b>~$4.99/mo · ~$39/yr (estimated)</b>Personal voice synthesis, unlimited custom sessions, audio export, cloud backup, chant packs</p>
     </div>
 
     <div class="price-row">
       <div><h3>Piecewell Goal Coach</h3><p class="sub">In development</p></div>
-      <p class="cell" data-label="Free"><b>$0</b>Local single-user app with puzzle board, Wellness Wheel, reminders</p>
-      <p class="cell" data-label="Paid"><b>~$29 one-time</b>Cloud sync, multi-device, accounts, hosted web — or $49 in the Pro Bundle with the kit</p>
+      <p class="cell" data-label="Free"><b>$0 (planned)</b>Local single-user app with puzzle board, Wellness Wheel &amp; reminders</p>
+      <p class="cell" data-label="Planned Pro / Add-On"><b>~$29 one-time (estimated)</b>Cloud sync, multi-device accounts &amp; hosted web access — or bundled with the Starter Kit</p>
     </div>
 
     <div class="price-row">
       <div><h3>Life-Planning Starter Kit</h3><p class="sub">In preparation</p></div>
-      <p class="cell" data-label="Free"><b>—</b>The two free apps above are the front door</p>
-      <p class="cell" data-label="Paid"><b>$24 · $19 launch intro</b>20 life-event templates plus weekly review, budget, and contacts tabs</p>
+      <p class="cell" data-label="Free"><b>Included previews</b>Try the free apps above anytime while the workbook finishes up</p>
+      <p class="cell" data-label="Planned Pro / Add-On"><b>~$24 (estimated)</b>20 life-event templates plus weekly review, budget &amp; contacts trackers</p>
     </div>
   </div>
+  <p class="pricing-note">Note: All Pro tiers and upcoming product prices are preliminary estimates and subject to change prior to release. No payments or pre-orders are collected on this page.</p>
 
   <div class="principle">
     <div>
-      <h3>Why two apps are free</h3>
-      <p>Bailey and 5S run locally and cost almost nothing to serve, so they're the front door — one draws the metaphysical audience, the other draws techies and organizers. Try them, share them.</p>
+      <h3>Local-first &amp; free to try</h3>
+      <p>Bailey Astrology runs directly in your browser and 5S Folder Organizer runs locally on your computer. Your data stays on your device, and you can explore both with zero sign-up.</p>
     </div>
     <div>
-      <h3>What paid actually pays for</h3>
-      <p>Voice cloning, cloud sync, hosting, and premium content carry ongoing costs. Paid tiers exist to cover those — not to lock away the core value you came for.</p>
+      <h3>Transparent pricing when Pro launches</h3>
+      <p>Optional paid tiers are designed strictly to fund features with real ongoing costs — like voice synthesis, cloud sync, curated workbook templates, and dedicated support — never to paywall the basics.</p>
     </div>
   </div>
 </section>
 
+<section class="wrap" id="contact" aria-labelledby="contact-h">
+  <div class="contact-box">
+    <div>
+      <h2 id="contact-h">Questions, feedback, or early access?</h2>
+      <p>Have an idea for Bailey Astrology or 5S Folder Organizer, or want a note when UniVoice, Piecewell, or Ancestral Atlas opens for beta testing? Reach out directly.</p>
+    </div>
+    <div class="contact-actions">
+      <a class="btn btn-solid" href="mailto:andrewgriffin@lilfreshcreations.com?subject=Hello%20from%20lilfreshcreations.com">Email Andrew →</a>
+      <a class="btn btn-ghost" href="https://github.com/andrewgriffinjr-oss" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
 <footer>
   <div class="wrap">
-    <span>Lil Fresh Creations LLC — built by Andrew Griffin Jr.</span>
-    <span>
-      <a href="https://andrewgriffinjr-oss.github.io/Bailey-esoteric-astrology-reading/" target="_blank" rel="noopener">Bailey Astrology</a>
-      &nbsp;·&nbsp;
-      <a href="https://github.com/andrewgriffinjr-oss/5s-folder-organizer" target="_blank" rel="noopener">5S on GitHub</a>
-    </span>
+    <div class="foot-top">
+      <span>&copy; 2026 Lil Fresh Creations LLC — built by Andrew Griffin Jr.</span>
+      <nav class="foot-links" aria-label="Footer links">
+        <a href="https://lilfreshcreations.com/Bailey-esoteric-astrology-reading/" target="_blank" rel="noopener noreferrer">Bailey Astrology</a>
+        <a href="https://github.com/andrewgriffinjr-oss/5s-folder-organizer" target="_blank" rel="noopener noreferrer">5S on GitHub</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Disclaimers</a>
+      </nav>
+    </div>
+    <p class="foot-note">Astrology and numerology tools are offered for personal reflection and educational enjoyment only, not medical, financial, or legal advice. Always maintain current backups before organizing files with any software.</p>
   </div>
 </footer>
 
 <script>
 (function(){
-  var buttons=document.querySelectorAll('.filters button');
-  var cards=document.querySelectorAll('#grid .card');
-  var empty=document.getElementById('empty');
+  /* Filter buttons */
+  var buttons = document.querySelectorAll('.filters button');
+  var cards = document.querySelectorAll('#grid .card');
+  var empty = document.getElementById('empty');
   buttons.forEach(function(btn){
-    btn.addEventListener('click',function(){
-      buttons.forEach(function(b){b.setAttribute('aria-pressed','false')});
-      btn.setAttribute('aria-pressed','true');
-      var f=btn.getAttribute('data-filter'),shown=0;
+    btn.addEventListener('click', function(){
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      var f = btn.getAttribute('data-filter'), shown = 0;
       cards.forEach(function(card){
-        var match=(f==='all'||card.getAttribute('data-status')===f);
-        card.hidden=!match;
-        if(match)shown++;
+        var match = (f === 'all' || card.getAttribute('data-status') === f);
+        card.hidden = !match;
+        if (match) shown++;
       });
-      empty.classList.toggle('show',shown===0);
+      empty.classList.toggle('show', shown === 0);
     });
+  });
+
+  /* Light / Dark theme toggle */
+  var toggle = document.getElementById('themeToggle');
+  var icon = document.getElementById('themeIcon');
+  var label = document.getElementById('themeLabel');
+  function currentTheme(){
+    var explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') return explicit;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function syncToggle(){
+    var dark = currentTheme() === 'dark';
+    icon.textContent = dark ? '☀' : '☾';
+    label.textContent = dark ? 'Light' : 'Dark';
+    toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  syncToggle();
+  toggle.addEventListener('click', function(){
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('lfc-theme', next); } catch (e) {}
+    syncToggle();
   });
 })();
 </script>
