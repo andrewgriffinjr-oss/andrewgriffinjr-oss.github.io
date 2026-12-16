@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Music Apps — Lil Fresh Creations</title>
+<meta name="description" content="Music production apps and interactive studio companions by Lil Fresh Creations LLC — Studio One Pro 7 Interactive Training Hub, StudioCoach, and StudioMaster.">
+<link rel="canonical" href="https://lilfreshcreations.com/music-apps.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#241c4d">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lil Fresh Creations">
+<meta property="og:title" content="Music Apps — Lil Fresh Creations">
+<meta property="og:description" content="Interactive studio tools for producers — Studio One Pro 7 Training Hub (free &amp; live now), StudioCoach, and StudioMaster.">
+<meta property="og:url" content="https://lilfreshcreations.com/music-apps.html">
+<meta property="og:image" content="https://lilfreshcreations.com/assets/og-image.png">
+
+<script>
+(function(){
+  try {
+    var saved = localStorage.getItem("lfc-theme");
+    if (saved === "dark" || saved === "light") {
+      document.documentElement.setAttribute("data-theme", saved);
+    }
+  } catch (e) {}
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,600&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f7; --surface:#ffffff; --surface2:#eceef2; --nav-bg:rgba(244,245,247,.88);
+  --ink:#171a21; --muted:#565d6b; --line:#d9dde5;
+  --indigo:#2b2350; --indigo2:#4a3f8f; --indigo-ink:#4a3f8f;
+  --gold:#c99a3c; --teal:#0e6b62; --teal-bg:#e2f0ed;
+  --amber:#9a5b12; --amber-bg:#f7ead2; --violet-bg:#e9e6f7;
+  --blue:#1d6fe8; --blue-bg:#e5f0ff;
+  --shadow:0 8px 24px rgba(23,26,33,.06); --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101218; --surface:#191c24; --surface2:#222633; --nav-bg:rgba(16,18,24,.88);
+    --ink:#eef0f5; --muted:#a7adbb; --line:#2e3342;
+    --indigo2:#b3a8ec; --indigo-ink:#b8aef0;
+    --teal:#4fc4b5; --teal-bg:#17322e;
+    --amber:#e0aa5e; --amber-bg:#332612;
+    --violet-bg:#262145; --gold:#d9ae5c;
+    --blue:#58a6ff; --blue-bg:#15253d;
+    --shadow:0 10px 28px rgba(0,0,0,.32);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101218; --surface:#191c24; --surface2:#222633; --nav-bg:rgba(16,18,24,.88);
+  --ink:#eef0f5; --muted:#a7adbb; --line:#2e3342;
+  --indigo2:#b3a8ec; --indigo-ink:#b8aef0;
+  --teal:#4fc4b5; --teal-bg:#17322e;
+  --amber:#e0aa5e; --amber-bg:#332612;
+  --violet-bg:#262145; --gold:#d9ae5c;
+  --blue:#58a6ff; --blue-bg:#15253d;
+  --shadow:0 10px 28px rgba(0,0,0,.32);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Archivo",system-ui,-apple-system,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),16px);
+}
+a{color:inherit}
+a:focus-visible,button:focus-visible{
+  outline:2.5px solid var(--indigo2);outline-offset:3px;border-radius:8px;
+}
+.skip-link{
+  position:absolute;left:-999px;top:12px;background:var(--ink);color:var(--bg);
+  padding:10px 16px;border-radius:999px;font-weight:700;z-index:1000;text-decoration:none;
+}
+.skip-link:focus{left:16px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.08;margin:0;font-weight:600}
+p{margin:0}
+
+/* Sticky Top Navigation */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--nav-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:.98rem;
+  letter-spacing:-.01em;white-space:nowrap;
+}
+.brand svg{width:30px;height:30px;flex:none}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-links a{
+  text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:600;
+  padding:8px 12px;border-radius:999px;transition:color .15s,background .15s;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);background:var(--surface2)}
+.theme-btn{
+  display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 12px;
+  border-radius:999px;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;
+  transition:border-color .15s,background .15s;
+}
+.theme-btn:hover{border-color:var(--ink)}
+@media(max-width:640px){
+  .nav-links a.hide-sm{display:none}
+  .nav-links{gap:4px}
+  .nav-links a{padding:7px 9px;font-size:.86rem}
+}
+
+/* Hero */
+.hero{padding-top:46px;padding-bottom:32px}
+.eyebrow{font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(2.4rem,5.5vw,4.1rem);max-width:16ch;margin:14px 0 16px}
+.hero h1 em{font-style:italic;color:var(--indigo2)}
+.hero .lede{font-size:1.1rem;color:var(--muted);max-width:64ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+  padding:12px 20px;border-radius:999px;font-weight:700;font-size:.96rem;text-decoration:none;
+  border:1.5px solid var(--ink);transition:transform .15s,background .15s,box-shadow .15s;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn-solid{background:var(--ink);color:var(--bg)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-light{background:#f2eefc;color:#141a2b;border-color:#f2eefc}
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;padding-top:20px;
+  border-top:1px solid var(--line);color:var(--muted);font-size:.95rem;
+}
+.hero-stats strong{color:var(--ink)}
+
+section{padding-top:34px;padding-bottom:30px;scroll-margin-top:76px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px}
+.sec-head h2{font-size:clamp(1.75rem,3.8vw,2.4rem)}
+.sec-head p{color:var(--muted);max-width:56ch}
+
+/* Flagship Card */
+.flagship{
+  border-radius:24px;padding:32px;
+  background:linear-gradient(145deg,#111a2e 0%,#1a2744 55%,#0e2230 100%);
+  color:#eef4ff;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:1.25fr 0.95fr;gap:28px;align-items:center;
+}
+@media(max-width:860px){.flagship{grid-template-columns:1fr;padding:24px}}
+.flagship h3{font-size:clamp(1.85rem,3.5vw,2.35rem);margin:12px 0 10px}
+.flagship .desc{color:#c9d8f0;font-size:1.01rem;margin-bottom:16px}
+.flagship ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:.96rem;color:#dce7f9}
+.flagship li{display:flex;gap:10px}
+.flagship li::before{content:"—";color:#58a6ff;flex:none;font-weight:800}
+.flagship .foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
+.flagship .price-note{font-size:.9rem;color:#a8bedf}
+
+.flagship-visual{
+  background:rgba(255,255,255,.04);border:1px solid rgba(148,179,224,.22);
+  border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;
+}
+.fv-bar{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:#9bb6de;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.fv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fv-tile{
+  background:rgba(12,18,30,.55);border:1px solid rgba(148,179,224,.18);
+  border-radius:12px;padding:12px 14px;
+}
+.fv-tile b{display:block;font-size:1.15rem;color:#fff;margin-bottom:2px}
+.fv-tile span{font-size:.82rem;color:#a8bedf}
+
+.badge{
+  display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+  font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:6px 12px;border-radius:999px;
+}
+.badge-free{background:var(--gold);color:#241a05}
+.status{
+  align-self:flex-start;font-size:.74rem;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;padding:5px 11px;border-radius:999px;
+}
+.status-live{background:var(--teal-bg);color:var(--teal)}
+.status-dev{background:var(--amber-bg);color:var(--amber)}
+
+/* Suite Grid */
+.suite-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:760px){.suite-grid{grid-template-columns:1fr}}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+  display:flex;flex-direction:column;gap:12px;transition:transform .16s,box-shadow .16s,border-color .16s;
+}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--muted)}
+.card .icon{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.icon-violet{background:var(--violet-bg);color:var(--indigo-ink)}
+.icon-teal{background:var(--teal-bg);color:var(--teal)}
+.icon-blue{background:var(--blue-bg);color:var(--blue)}
+.icon-amber{background:var(--amber-bg);color:var(--amber)}
+.card h3{font-size:1.55rem}
+.card .desc{color:var(--muted);font-size:.96rem}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.93rem;color:var(--muted)}
+.card li{display:flex;gap:8px}
+.card li::before{content:"—";opacity:.55;flex:none}
+.card .split{font-size:.91rem;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:5px;margin-top:4px}
+.card .split span{color:var(--muted)}
+.card .cta{margin-top:auto;padding-top:8px}
+.card .cta a{font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:7px;min-height:40px}
+.card .cta a:hover{text-decoration:underline}
+
+/* Workflow Strip */
+.workflow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.workflow{grid-template-columns:1fr}}
+.wf-step{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;
+}
+.wf-num{
+  font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--indigo-ink);margin-bottom:6px;display:block;
+}
+.wf-step h3{font-size:1.25rem;margin-bottom:6px}
+.wf-step p{color:var(--muted);font-size:.93rem}
+
+/* Pricing table */
+.pricing{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.price-row{display:grid;grid-template-columns:1.15fr 1.6fr 1.6fr;gap:18px;padding:20px 24px;border-top:1px solid var(--line)}
+.price-row:first-child{border-top:none}
+.price-row.head{
+  background:var(--surface2);font-size:.8rem;font-weight:800;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--muted);padding:14px 24px;
+}
+.price-row h3{font-size:1.12rem;font-family:"Archivo",sans-serif;font-weight:700}
+.price-row .sub{color:var(--muted);font-size:.85rem;margin-top:2px}
+.price-row .cell{font-size:.93rem;color:var(--muted)}
+.price-row .cell b{color:var(--ink);display:block;font-size:1rem;margin-bottom:2px}
+@media(max-width:700px){
+  .price-row{grid-template-columns:1fr;gap:8px}
+  .price-row.head{display:none}
+  .price-row .cell::before{
+    content:attr(data-label);display:block;font-size:.72rem;font-weight:800;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:2px;
+  }
+}
+
+.contact-box{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:28px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;
+}
+.contact-box h2{font-size:clamp(1.55rem,3.4vw,2rem);margin-bottom:8px}
+.contact-box p{color:var(--muted);max-width:56ch;font-size:.96rem}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:28px 0 42px;color:var(--muted);font-size:.9rem}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.foot-links a{font-weight:600;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.foot-links a:hover{text-decoration:underline;color:var(--ink)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<nav class="topbar" aria-label="Primary navigation">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#241c4d"/>
+        <circle cx="32" cy="32" r="24" stroke="#c99a3c" stroke-width="2" opacity="0.65"/>
+        <path d="M20 20v24h12" stroke="#f2eefc" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M35 20h11M35 20v24M35 31h9" stroke="#d9ae5c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Lil Fresh Creations</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">All Products</a>
+      <a href="music-apps.html" class="active" aria-current="page">Music Apps</a>
+      <a href="#suite" class="hide-sm">Studio Suite</a>
+      <a href="#pricing" class="hide-sm">Tiers</a>
+      <a href="index.html#contact">Contact</a>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch color theme">
+        <span id="themeIcon" aria-hidden="true">◐</span>
+        <span id="themeLabel">Theme</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <p class="eyebrow">Lil Fresh Creations · Music Studio Suite</p>
+  <h1>Tools for producers who <em>finish tracks.</em></h1>
+  <p class="lede">Local-first training hubs, interactive DAW companions, and desktop mixing consoles built for PreSonus Studio One Pro 7, Native Instruments Maschine Plus, and Roland Fantom 8 EX workflows.</p>
+  <div class="hero-actions">
+    <a class="btn btn-solid" href="studio-one-pro-7/">Launch Studio One Pro 7 Hub — free</a>
+    <a class="btn btn-ghost" href="#suite">Explore StudioCoach &amp; StudioMaster</a>
+  </div>
+  <div class="hero-stats">
+    <span><strong>1</strong> interactive web hub live now</span>
+    <span><strong>2</strong> native desktop studio apps in development</span>
+    <span><strong>100%</strong> local-first — your audio &amp; progress stay on your device</span>
+  </div>
+</header>
+
+<main id="main-content">
+
+<section class="wrap" id="flagship" aria-labelledby="flagship-h">
+  <div class="sec-head">
+    <h2 id="flagship-h">Live now in your browser</h2>
+    <p>Start immediately with zero installation or account — built to take one song from empty Start Page to exported master in seven evenings.</p>
+  </div>
+
+  <article class="flagship">
+    <div>
+      <span class="badge badge-free">Free · Live now</span>
+      <h3>Studio One Pro 7 — Interactive Training Hub</h3>
+      <p class="desc">A complete interactive producer curriculum combining a timed 7-Day Music Producer Challenge, a searchable 12-chapter hands-on manual, an interactive shortcut trainer, and a 63-video tutorial library.</p>
+      <ul>
+        <li>7-Day Producer Challenge with built-in Tap Tempo, Web Audio Metronome &amp; block countdown timers</li>
+        <li>Searchable 12-chapter, 76-section Studio One Pro 7 guide with exercise checklists</li>
+        <li>Windows / Mac Shortcut Cheat Sheet, interactive Practice Quiz mode &amp; 1-page print view</li>
+        <li>63-video Quanta tutorial library with watched-hours tracking + interactive MIDI Troubleshooter</li>
+      </ul>
+      <div class="foot">
+        <a class="btn btn-light" href="studio-one-pro-7/">Open Training Hub →</a>
+        <span class="price-note">Runs offline in your browser · Auto-saves progress</span>
+      </div>
+    </div>
+
+    <div class="flagship-visual" aria-hidden="true">
+      <div class="fv-bar">
+        <span>Inside the Hub</span>
+        <span>Zero Sign-Up</span>
+      </div>
+      <div class="fv-grid">
+        <div class="fv-tile"><b>7 Days</b><span>Timed session runner &amp; daily bounce gates</span></div>
+        <div class="fv-tile"><b>12 Chapters</b><span>76 searchable sections + exercises</span></div>
+        <div class="fv-tile"><b>63 Videos</b><span>15.6 hrs indexed by version &amp; topic</span></div>
+        <div class="fv-tile"><b>Quiz &amp; Fix</b><span>Shortcut trainer + MIDI signal wizard</span></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="wrap" id="suite" aria-labelledby="suite-h">
+  <div class="sec-head">
+    <h2 id="suite-h">Desktop Studio Companions</h2>
+    <p>Native dark-mode desktop apps built to run alongside your DAW and hardware rig — currently in active development.</p>
+  </div>
+
+  <div class="suite-grid">
+    <article class="card">
+      <div class="icon icon-violet" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="6" width="20" height="16" rx="2.5"/>
+          <path d="M9 6v10M14 6v10M19 6v10"/>
+          <path d="M7 16h14"/>
+        </svg>
+      </div>
+      <span class="status status-dev">In development</span>
+      <h3>StudioCoach</h3>
+      <p class="desc">An interactive music production, mixing, and mastering DAW companion built to run side-by-side with PreSonus Studio One Pro 7, NI Maschine Plus, and Roland Fantom 8 EX.</p>
+      <ul>
+        <li>Interactive Curriculum &amp; progress tracker tailored to real studio hardware</li>
+        <li>Built-in Studio Synth Player, Drum Studio, Theory Studio &amp; Bar Lab</li>
+        <li>Mix Grader &amp; quick-reference Manuals view for instant session guidance</li>
+      </ul>
+      <div class="split">
+        <p><b>Platform:</b> <span>Native Windows desktop companion (dark DAW UI)</span></p>
+        <p><b>Status:</b> <span>Active beta development — request early access below</span></p>
+      </div>
+      <div class="cta">
+        <a href="mailto:andrewgriffin@lilfreshcreations.com?subject=Early%20Access%20%E2%80%94%20StudioCoach">Request StudioCoach early access →</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="icon icon-teal" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 5v18M14 5v18M21 5v18"/>
+          <rect x="4.5" y="13" width="5" height="3.5" rx="1" fill="currentColor"/>
+          <rect x="11.5" y="8" width="5" height="3.5" rx="1" fill="currentColor"/>
+          <rect x="18.5" y="16" width="5" height="3.5" rx="1" fill="currentColor"/>
+        </svg>
+      </div>
+      <span class="status status-dev">In development</span>
+      <h3>StudioMaster</h3>
+      <p class="desc">A native dark-mode DAW desktop console for catalog-wide batch mixing, mastering, and A/B loudness comparison across your entire song library.</p>
+      <ul>
+        <li>Automatic Song Library Catalog Scanner with CSV metadata export</li>
+        <li>Curated DSP mixing &amp; mastering presets with parallel batch processing</li>
+        <li>Instant level-matched A/B Audio Player, Transport Bar &amp; Track Inspector</li>
+      </ul>
+      <div class="split">
+        <p><b>Platform:</b> <span>Native Windows desktop console (100% offline DSP)</span></p>
+        <p><b>Status:</b> <span>Active beta development — request early access below</span></p>
+      </div>
+      <div class="cta">
+        <a href="mailto:andrewgriffin@lilfreshcreations.com?subject=Early%20Access%20%E2%80%94%20StudioMaster">Request StudioMaster early access →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="wf-h">
+  <div class="sec-head">
+    <h2 id="wf-h">How the Music Suite fits together</h2>
+    <p>Each tool covers a distinct stage of turning raw ideas into finished, shareable releases.</p>
+  </div>
+  <div class="workflow">
+    <div class="wf-step">
+      <span class="wf-num">Step 01 · Learn &amp; Build</span>
+      <h3>Studio One Pro 7 Hub</h3>
+      <p>Master your DAW fundamentals, shortcuts, and 7-day song-finishing discipline right in the browser.</p>
+    </div>
+    <div class="wf-step">
+      <span class="wf-num">Step 02 · Practice &amp; Produce</span>
+      <h3>StudioCoach</h3>
+      <p>Run Drum Studio, Theory Studio, Bar Lab, and Mix Grading right beside Studio One, Maschine Plus, or Fantom 8 EX.</p>
+    </div>
+    <div class="wf-step">
+      <span class="wf-num">Step 03 · Polish &amp; Release</span>
+      <h3>StudioMaster</h3>
+      <p>Scan your song catalog, audition level-matched A/B references, and batch-master tracks consistently offline.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="pricing" aria-labelledby="pricing-h">
+  <div class="sec-head">
+    <h2 id="pricing-h">Free access &amp; planned desktop releases</h2>
+    <p>Start learning free today. Desktop releases and bundle pricing are preliminary estimates prior to public launch.</p>
+  </div>
+  <div class="pricing">
+    <div class="price-row head"><span>App</span><span>Available / Planned Free</span><span>Planned Desktop / Bundle</span></div>
+    <div class="price-row">
+      <div><h3>Studio One Pro 7 Hub</h3><p class="sub">Live now · Web App</p></div>
+      <p class="cell" data-label="Available / Planned Free"><b>$0 (Live)</b>Full 7-Day Challenge, 12-Chapter Guide, Shortcut Trainer, 63-Video Library &amp; MIDI Wizard</p>
+      <p class="cell" data-label="Planned Desktop / Bundle"><b>Included in Studio Suite</b>Standalone offline bundle + future Studio One 8 updates</p>
+    </div>
+    <div class="price-row">
+      <div><h3>StudioCoach</h3><p class="sub">In development · Desktop</p></div>
+      <p class="cell" data-label="Available / Planned Free"><b>Early beta access</b>Core curriculum, theory/drum labs &amp; hardware reference guides</p>
+      <p class="cell" data-label="Planned Desktop / Bundle"><b>Planned desktop license</b>Full Studio One + Maschine Plus + Fantom 8 EX companion &amp; mix grader</p>
+    </div>
+    <div class="price-row">
+      <div><h3>StudioMaster</h3><p class="sub">In development · Desktop</p></div>
+      <p class="cell" data-label="Available / Planned Free"><b>Early beta access</b>Single-track inspection &amp; A/B loudness auditioning</p>
+      <p class="cell" data-label="Planned Desktop / Bundle"><b>Planned desktop license</b>Full batch mastering engine, preset library &amp; catalog CSV export</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="contact-h">
+  <div class="contact-box">
+    <div>
+      <h2 id="contact-h">Want beta access to StudioCoach or StudioMaster?</h2>
+      <p>Tell me what DAW or hardware rig you produce on and I'll send a note as soon as desktop beta builds open.</p>
+    </div>
+    <div class="contact-actions">
+      <a class="btn btn-solid" href="mailto:andrewgriffin@lilfreshcreations.com?subject=Music%20Apps%20Beta%20Access">Join the Beta List →</a>
+      <a class="btn btn-ghost" href="index.html">← Back to All Products</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <span>&copy; 2026 Lil Fresh Creations LLC — built by Andrew Griffin Jr.</span>
+      <nav class="foot-links" aria-label="Footer links">
+        <a href="index.html">Products Hub</a>
+        <a href="music-apps.html">Music Apps</a>
+        <a href="studio-one-pro-7/">Studio One Pro 7 Hub</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Disclaimers</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var toggle = document.getElementById('themeToggle');
+  var icon = document.getElementById('themeIcon');
+  var label = document.getElementById('themeLabel');
+  function currentTheme(){
+    var explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') return explicit;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function syncToggle(){
+    var dark = currentTheme() === 'dark';
+    icon.textContent = dark ? '☀' : '☾';
+    label.textContent = dark ? 'Light' : 'Dark';
+    toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  syncToggle();
+  toggle.addEventListener('click', function(){
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('lfc-theme', next); } catch (e) {}
+    syncToggle();
+  });
+})();
+</script>
+</body>
+</html>

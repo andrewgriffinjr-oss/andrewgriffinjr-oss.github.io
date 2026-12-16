@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio One Pro 7 — Interactive Training Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <div class="brand-mark" aria-hidden="true">S1</div>
+      <div>
+        <h1 class="app-title">Studio One Pro 7 <span class="badge-pro">INTERACTIVE HUB</span></h1>
+        <p class="app-subtitle">7-Day Challenge · 12-Chapter Guide · Shortcut Trainer · 63 Quanta Videos</p>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="global-progress" title="Overall Challenge + Exercises + Videos Progress">
+        <span class="gp-label" id="globalProgressText">0% Complete</span>
+        <div class="gp-bar"><div class="gp-fill" id="globalProgressFill"></div></div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="exportProgressBtn" title="Download your progress as JSON">Export Progress</button>
+      <label class="btn btn-ghost btn-sm" title="Restore progress from a JSON backup">
+        Import
+        <input type="file" id="importProgressInput" accept=".json" hidden />
+      </label>
+    </div>
+  </header>
+
+  <nav class="main-nav no-print" role="tablist" aria-label="Training Sections">
+    <button class="nav-tab active" data-tab="challenge" role="tab" aria-selected="true">
+      <span class="tab-icon">🎹</span> 7-Day Challenge
+      <span class="tab-pill" id="navChallengeCount">0/7</span>
+    </button>
+    <button class="nav-tab" data-tab="guide" role="tab" aria-selected="false">
+      <span class="tab-icon">📘</span> 12-Chapter Guide
+      <span class="tab-pill" id="navGuideCount">0/12</span>
+    </button>
+    <button class="nav-tab" data-tab="cheatsheet" role="tab" aria-selected="false">
+      <span class="tab-icon">⌨️</span> Cheat Sheet &amp; Trainer
+    </button>
+    <button class="nav-tab" data-tab="videos" role="tab" aria-selected="false">
+      <span class="tab-icon">🎬</span> 63-Video Library
+      <span class="tab-pill" id="navVideosCount">0/63</span>
+    </button>
+    <button class="nav-tab" data-tab="troubleshoot" role="tab" aria-selected="false">
+      <span class="tab-icon">🛠️</span> Troubleshooter &amp; Review
+    </button>
+  </nav>
+
+  <main class="app-main">
+    <!-- ==================== TAB 1: 7-DAY CHALLENGE ==================== -->
+    <section id="tab-challenge" class="tab-panel active">
+      <div class="constraints-card">
+        <div class="constraints-header">
+          <div>
+            <h2>Before Day 1: Your Song Constraints</h2>
+            <p class="muted">Lock these in once — challenges work because choices are made in advance. Auto-saved in your browser.</p>
+          </div>
+          <div class="metronome-widget">
+            <button class="btn btn-secondary btn-sm" id="tapTempoBtn" title="Click repeatedly to tap your tempo">Tap Tempo</button>
+            <button class="btn btn-primary btn-sm" id="metronomeToggleBtn">▶ Click</button>
+            <span class="bpm-readout" id="bpmReadout">95 BPM</span>
+          </div>
+        </div>
+
+        <div class="constraints-grid">
+          <label class="field">
+            <span>Working Song Title</span>
+            <input type="text" id="songTitleInput" placeholder="e.g. Midnight Groove (beats 'Song 47')" />
+          </label>
+          <label class="field">
+            <span>Tempo (80–120 BPM recommended)</span>
+            <div class="range-row">
+              <input type="range" id="songBpmSlider" min="60" max="160" value="95" />
+              <input type="number" id="songBpmInput" min="60" max="160" value="95" class="num-input" />
+            </div>
+          </label>
+          <label class="field">
+            <span>Key / Scale</span>
+            <select id="songKeySelect">
+              <option value="C Major / A Minor">C Major / A Minor (no sharps/flats)</option>
+              <option value="G Major / E Minor">G Major / E Minor</option>
+              <option value="D Major / B Minor">D Major / B Minor</option>
+              <option value="F Major / D Minor">F Major / D Minor</option>
+              <option value="A Major / F# Minor">A Major / F# Minor</option>
+              <option value="Bb Major / G Minor">Bb Major / G Minor</option>
+              <option value="Eb Major / C Minor">Eb Major / C Minor</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Lead Instrument (Day 4)</span>
+            <select id="songLeadSelect">
+              <option value="Voice">Voice (Microphone)</option>
+              <option value="Guitar">Guitar</option>
+              <option value="Virtual Instrument">Virtual Instrument (Played Live)</option>
+            </select>
+          </label>
+          <label class="field field-wide">
+            <span>Reference Track &amp; Tempo</span>
+            <input type="text" id="songRefInput" placeholder="e.g. Simple drums + bass + chords + one lead (92 BPM)" />
+          </label>
+        </div>
+      </div>
+
+      <!-- 7-Day Selector Strip -->
+      <div class="day-strip" id="dayStrip"></div>
+
+      <!-- Active Day View -->
+      <div id="dayContent" class="day-content"></div>
+
+      <!-- Post-Day-7 Reflection Card -->
+      <div class="card reflection-card">
+        <h3>Post-Day 7 Song Review &amp; Notes</h3>
+        <p class="muted">Write three lines after Day 7 — this tiny review is where the real learning compounds.</p>
+        <div class="reflection-grid">
+          <label class="field">
+            <span>What worked well?</span>
+            <textarea id="noteWorked" rows="2" placeholder="Groove, melody hook, vocal take..."></textarea>
+          </label>
+          <label class="field">
+            <span>What fought you?</span>
+            <textarea id="noteFought" rows="2" placeholder="Latency, bass/kick clash, comping seams..."></textarea>
+          </label>
+          <label class="field">
+            <span>What will you try on Song #2?</span>
+            <textarea id="noteNext" rows="2" placeholder="Spend Day 5 on vocal editing, try Project Page..."></textarea>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 12-CHAPTER GUIDE ==================== -->
+    <section id="tab-guide" class="tab-panel">
+      <div class="guide-layout">
+        <aside class="guide-sidebar">
+          <div class="sidebar-search">
+            <input type="search" id="guideSearchInput" placeholder="Search all 12 chapters..." />
+            <div class="search-meta" id="guideSearchMeta"></div>
+          </div>
+          <div class="chapter-list" id="chapterList"></div>
+        </aside>
+        <article class="guide-reader" id="guideReader"></article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CHEAT SHEET & TRAINER ==================== -->
+    <section id="tab-cheatsheet" class="tab-panel">
+      <div class="toolbar-row no-print">
+        <div class="toolbar-group">
+          <input type="search" id="cheatSearchInput" placeholder="Filter shortcuts (e.g. loop, bounce, quantize)..." class="search-input" />
+          <div class="segmented" role="group" aria-label="OS Key Set">
+            <button class="seg-btn active" data-os="win">Windows Keys</button>
+            <button class="seg-btn" data-os="mac">Mac Keys</button>
+          </div>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn btn-primary" id="toggleQuizBtn">🎯 Practice Quiz Mode</button>
+          <button class="btn btn-secondary" id="printCheatBtn">🖨️ Print 1-Page Sheet</button>
+        </div>
+      </div>
+
+      <!-- Interactive Shortcut Quiz Panel (hidden by default) -->
+      <div id="quizPanel" class="quiz-panel hidden no-print"></div>
+
+      <!-- Printable Cheat Sheet Header -->
+      <div class="print-only print-header">
+        <h1>STUDIO ONE PRO 7 — SHORTCUT &amp; SETTINGS CHEAT SHEET</h1>
+        <p>Fixed &amp; enhanced edition · Windows / Mac keys</p>
+      </div>
+
+      <div id="cheatGrid" class="cheat-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 4: 63-VIDEO LIBRARY ==================== -->
+    <section id="tab-videos" class="tab-panel">
+      <div class="video-stats-bar" id="videoStatsBar"></div>
+      <div class="toolbar-row">
+        <div class="toolbar-group">
+          <input type="search" id="videoSearchInput" placeholder="Search 63 Quanta videos..." class="search-input" />
+          <select id="videoVersionFilter" class="select-sm">
+            <option value="all">All Versions</option>
+            <option value="7.2">Studio One 7.2</option>
+            <option value="7">Studio One 7</option>
+            <option value="older">Older Versions (3–6.6)</option>
+          </select>
+          <select id="videoChapterFilter" class="select-sm">
+            <option value="all">All Chapters</option>
+          </select>
+          <label class="toggle-check">
+            <input type="checkbox" id="videoUnwatchedOnly" />
+            <span>Unwatched only</span>
+          </label>
+        </div>
+      </div>
+      <div id="videoGrid" class="video-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 5: TROUBLESHOOTER & REVIEW ==================== -->
+    <section id="tab-troubleshoot" class="tab-panel">
+      <div class="trouble-grid">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h2>Interactive MIDI "No Sound" Wizard</h2>
+              <p class="muted">From Guide §12.1 — trace your signal path outside-in, one step at a time.</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="resetWizardBtn">Reset Wizard</button>
+          </div>
+          <div id="midiWizard" class="wizard-container"></div>
+        </div>
+
+        <div class="card">
+          <h2>Mystery Behaviors That Are Actually Features</h2>
+          <p class="muted">Click any symptom card to reveal why Studio One is doing it and how to toggle it (§12.6).</p>
+          <div id="mysteryGrid" class="mystery-grid"></div>
+        </div>
+      </div>
+
+      <div class="card review-card">
+        <div class="card-header-row">
+          <div>
+            <h2>Edition Notes &amp; Errata</h2>
+            <p class="muted">Shortcut unifications, clarifications, and updates included in this Studio One Pro 7 interactive edition.</p>
+          </div>
+        </div>
+        <div id="reviewAuditList" class="audit-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
